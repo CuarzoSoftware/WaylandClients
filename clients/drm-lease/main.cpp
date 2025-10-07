@@ -91,13 +91,13 @@ static const wl_registry_listener regLis
 // SRM connector rendering interface
 
 static const SRMConnectorInterface connIface {
-    .initializeGL = [](SRMConnector *connector, auto)
+    .initialized = [](SRMConnector *connector, auto)
     {
         // Disable HW cursor, trigger initial repaint
         connector->setCursor(nullptr);
         connector->repaint();
     },
-    .paintGL = [](SRMConnector *connector, auto) {
+    .paint = [](SRMConnector *connector, auto) {
         const auto size = connector->currentMode()->size();
 
         auto surface = RSurface::WrapImage(connector->currentImage());
@@ -127,8 +127,8 @@ static const SRMConnectorInterface connIface {
     },
     .presented     = [](auto, auto, auto) {},
     .discarded     = [](auto, auto, auto) {},
-    .resizeGL      = [](auto, auto) {},
-    .uninitializeGL= [](auto, auto) {}
+    .resized      = [](auto, auto) {},
+    .uninitialized= [](auto, auto) {}
 };
 
 int main() {
